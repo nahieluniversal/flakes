@@ -97,6 +97,7 @@
     smartmontools
     stirling-pdf-desktop
     supertuxkart
+    switchfin
     testdisk
     tealdeer
     tree
