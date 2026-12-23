@@ -71,6 +71,7 @@
     localsend
     lshw
     lshw-gui
+    luciole
     material-icons
     megabasterd
     mkvtoolnix
@@ -81,6 +82,7 @@
     nodejs_26
     ns-usbloader
     olympus
+    openssl_4_1    
     p7zip
     patchelf
     pavucontrol

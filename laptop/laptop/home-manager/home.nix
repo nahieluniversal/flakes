@@ -79,17 +79,17 @@
     /run/current-system/sw/bin/kbuildsycoca6 || true
   '';
 
-  xdg.configFile."mimeapps.list".force = true;
+  #xdg.configFile."mimeapps.list".force = true;
   xdg.configFile = {
     "dolphinrc".source = ./.config/dolphinrc;
     "fcitx5/profile".source = ./.config/fcitx5/profile;
     "hypr/hyprland.lua".source = ./.config/hypr/hyprland.lua;
     "hypr/hyprlock.conf".source = ./.config/hypr/hyprlock.conf;
-    "menus/applications.menu".source = ./.config/menus/applications.menu;
+    #"menus/applications.menu".source = ./.config/menus/applications.menu;
     "mpv/mpv.conf".source = ./.config/mpv/mpv.conf;
     #"SLSsteam/config.yaml".source = ./.config/SLSsteam/config.yaml;
   };
-  xdg = {
+  /* xdg = {
     enable = true;
     mimeApps = {
       enable = true;
@@ -139,7 +139,7 @@
         };
       };
     };
-  };
+  }; */
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
