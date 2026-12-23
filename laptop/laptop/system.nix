@@ -33,6 +33,8 @@
     
     # Generic USB monitoring
     KERNEL=="usbmon*", GROUP="plugdev", MODE="0640"
+    #SW2
+    ATTRS{idVendor}=="057e", MODE="0666", GROUP="users"
   '';
   services.udev.packages = [
     pkgs.ydotool
@@ -142,10 +144,13 @@ programs.appimage.package = pkgs.appimage-run.override
 #   pkgs.openssl_4_0
   ]; 
 };
+services.gvfs.enable = true;
+programs.fuse.userAllowOther = true;
 programs.nix-ld = {
     enable = true;
     libraries = [
       pkgs.icu
+      pkgs.webkitgtk_4_1
     ];
 };
   # State version

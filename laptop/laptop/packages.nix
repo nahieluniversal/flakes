@@ -38,6 +38,7 @@
     gimp
     git
     go
+    go-mtpfs
     godot
     gst_all_1.gst-libav
     gst_all_1.gst-plugins-bad
