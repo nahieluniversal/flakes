@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    millennium.url = "github:SteamClientHomebrew/Millennium/?dir=packages/nix";
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -21,7 +20,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, millennium, zen-browser, opforjellyfin, vicinae, twintaillauncher, ... }:
+  outputs = { self, nixpkgs, zen-browser, opforjellyfin, vicinae, twintaillauncher, ... }:
   let
     system = "x86_64-linux";
   in
@@ -30,7 +29,7 @@
       laptop = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inherit system millennium zen-browser opforjellyfin vicinae twintaillauncher;
+          inherit system zen-browser opforjellyfin vicinae twintaillauncher;
         };
         modules = [
           ./laptop/configuration.nix

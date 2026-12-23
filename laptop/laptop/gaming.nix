@@ -1,9 +1,6 @@
-{ config, pkgs, lib, millennium, ... }:
+{ config, pkgs, lib, ... }:
 
 {
-  nixpkgs.overlays = [
-    millennium.overlays.default
-  ];
   programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
@@ -13,7 +10,7 @@
     extraCompatPackages = with pkgs; [
       proton-ge-bin
     ];
-    package = pkgs.steam.override {
+    package = pkgs.steamWithMillennium.override {
       extraEnv = {
         LD_AUDIT = "/home/olivernix/.local/share/SLSsteam/SLSsteam.so";
       };
