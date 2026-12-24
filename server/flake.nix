@@ -3,21 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    millennium.url = "github:SteamClientHomebrew/Millennium/next?dir=packages/nix";
-    zen-browser = {
-      url = "github:youwen5/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     opforjellyfin = {
       url = "github:nahieluniversal/opforjellyfin";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nix-cachyos-kernel = {
-      url = "github:xddxdd/nix-cachyos-kernel/release";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS/development";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vicinae = {
@@ -25,7 +12,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, millennium, zen-browser, opforjellyfin, nix-cachyos-kernel, jovian, vicinae, ... }:
+  outputs = { self, nixpkgs, opforjellyfin, vicinae, ... }:
   let
     system = "x86_64-linux";
   in
@@ -34,17 +21,9 @@
       server = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inherit system millennium zen-browser opforjellyfin nix-cachyos-kernel jovian vicinae;
+          inherit system opforjellyfin vicinae;
         };
         modules = [
-          ({ config, ... }: {
-            nixpkgs.overlays = [
-              nix-cachyos-kernel.overlays.pinned
-            ];
-            nixpkgs.config = {
-              permittedInsecurePackages = [ "electron-40.10.5" ];
-            };
-          })
           ./server/configuration.nix
         ];
       };
