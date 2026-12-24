@@ -28,6 +28,7 @@
     rar
     testdisk
     tealdeer
+    tree
     unrar
     unzip
     usbutils

@@ -7,12 +7,9 @@
       url = "github:nahieluniversal/opforjellyfin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    vicinae = {
-      url = "github:vicinaehq/vicinae";
-    };
   };
 
-  outputs = { self, nixpkgs, opforjellyfin, vicinae, ... }:
+  outputs = { self, nixpkgs, opforjellyfin, ... }:
   let
     system = "x86_64-linux";
   in
@@ -21,7 +18,7 @@
       server = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inherit system opforjellyfin vicinae;
+          inherit system opforjellyfin;
         };
         modules = [
           ./server/configuration.nix
