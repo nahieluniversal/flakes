@@ -82,7 +82,7 @@
     nodejs_26
     ns-usbloader
     olympus
-    openssl_4_1    
+    openssl_4_1
     p7zip
     patchelf
     pavucontrol

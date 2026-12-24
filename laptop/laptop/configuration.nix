@@ -30,6 +30,7 @@
     ../modules/programs/opforjellyfin.nix
     #../modules/programs/vicinae.nix
     ../modules/programs/twintaillauncher.nix
+    ../modules/programs/nix-alien.nix
     # Servers
     ./servers.nix
   ];
